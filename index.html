@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkGrid - Smart Workspace & Project Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="popup" id="popupBox"></div>
+
+<!-- LANDING PAGE FRONT PAGE -->
+<section class="home" id="home">
+    <nav class="navbar" id="navbar">
+        <div class="logo">⚡ WorkGrid●</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#preview">Preview</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌓</button>
+            <button class="btn login-btn" onclick="showLogin()">Log In</button>
+            <button class="btn signup-btn clickup-gradient-btn" onclick="showSignup()">Sign Up</button>
+        </div>
+    </nav>
+    
+    <div class="saas-hero" id="hero-sec">
+        <div class="hero-content">
+            <div class="hero-badge">✨ Next-Gen Workspace & Sprint Platform</div>
+            <h1>Manage Projects <br><span>Smarter, Faster, and Together</span></h1>
+            <p>Plan projects, assign tasks to team members, track automated sprint reports, sketch whiteboards, and collaborate in real-time—all in one place.</p>
+            <div class="hero-ctas">
+                <button class="btn main-btn clickup-gradient-btn" onclick="showSignup()">Get Started Free</button>
+                <button class="btn login-btn" onclick="showLogin()" style="border: 1px solid var(--green); color: var(--green);">Existing Member? Log In</button>
+            </div>
+        </div>
+        <div class="hero-mockup-wrapper">
+            <div class="hero-mockup-card">
+                <div class="mockup-header">
+                    <div class="dots"><span class="red-dot"></span><span class="yellow-dot"></span><span class="green-dot"></span></div>
+                    <div class="mockup-title">WorkGrid Team Workspace Board</div>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-sidebar">
+                        <div class="mock-item active">📋 Kanban Board</div>
+                        <div class="mock-item">📅 Calendar</div>
+                        <div class="mock-item">📊 Sprint Reports</div>
+                    </div>
+                    <div class="mockup-content">
+                        <div class="mockup-kanban">
+                            <div class="mock-col">
+                                <h4>To Do</h4>
+                                <div class="mock-card">🎨 Design mockup</div>
+                                <div class="mock-card">🔍 Research sprint targets</div>
+                            </div>
+                            <div class="mock-col">
+                                <h4>In Progress</h4>
+                                <div class="mock-card" style="border-left: 3px solid var(--purple);">⚡ Coding layout & AI bot</div>
+                            </div>
+                            <div class="mock-col">
+                                <h4>Completed</h4>
+                                <div class="mock-card" style="border-left: 3px solid var(--green);">Setup repository</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="floating-card float-1">
+                <span class="icon">📋</span>
+                <div>
+                    <h5>Active Tasks</h5>
+                    <p>14 Pending Tasks</p>
+                </div>
+            </div>
+            <div class="floating-card float-2">
+                <span class="icon">👥</span>
+                <div>
+                    <h5>Team Members</h5>
+                    <p>Company Workspace Connected</p>
+                </div>
+            </div>
+            <div class="floating-card float-3">
+                <span class="icon">📈</span>
+                <div>
+                    <h5>Sprint Velocity</h5>
+                    <p>88% Task Completion</p>
+                </div>
+            </div>
+            <div class="floating-card float-4">
+                <span class="icon">🤖</span>
+                <div>
+                    <h5>AI Assistant</h5>
+                    <p>Automated Sprint Insights</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <section class="logo-cloud">
+        <p>TRUSTED BY INNOVATIVE TEAMS WORLDWIDE</p>
+        <div class="logos-container">
+            <div class="logo-item">Google</div>
+            <div class="logo-item">Microsoft</div>
+            <div class="logo-item">Amazon</div>
+            <div class="logo-item">GitHub</div>
+            <div class="logo-item">Netflix</div>
+        </div>
+    </section>
+    
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <h2>Supercharged Features for Productive Teams</h2>
+            <p>Everything you need to plan, track, and collaborate on software projects without tool clutter.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">📁</div>
+                <h3>Automated Project Tracking</h3>
+                <p>Create and organize multiple client projects, budgets, and timelines automatically displayed in real-time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📋</div>
+                <h3>Task Management & Assignment</h3>
+                <p>Assign tasks to team members with priorities, due dates, dependencies, and drag-and-drop status board.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🤖</div>
+                <h3>AI Assistant Chatbot</h3>
+                <p>Intelligent AI assistant answers questions, generates task suggestions, and synthesizes sprint summaries.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>Automated Sprint Reports</h3>
+                <p>End-of-week PDF and dashboard reports covering velocity, burn-down rate, and task completion percentage.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎨</div>
+                <h3>Team Whiteboard Canvas</h3>
+                <p>Draw markers, rubber eraser, color picker with visual color indicator, shapes, and photo drag-and-drop onto canvas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">👥</div>
+                <h3>Group & Company Alignment</h3>
+                <p>Team members automatically sync data under the same company workspace and join via group invitations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📤</div>
+                <h3>Drag & Drop Files Uploader</h3>
+                <p>Upload project files directly, organize folder directories, and preview or download attached assets.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🗣️</div>
+                <h3>Real-Time Team Chat</h3>
+                <p>Broadcast team updates instantly to workspace members with automatic popup notifications.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🌓</div>
+                <h3>High-Contrast Dark & Light Mode</h3>
+                <p>Seamlessly toggle themes with bold dark typography in light mode for crisp readability.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="preview-section" id="preview">
+        <div class="section-header">
+            <h2>Explore the WorkGrid Interface</h2>
+            <p>Get a live preview of our dashboard, task tracker, sprint analytics, and whiteboard tools.</p>
+        </div>
+        <div class="preview-tabs">
+            <button class="preview-tab active" onclick="switchPreview('preview-db')">Dashboard</button>
+            <button class="preview-tab" onclick="switchPreview('preview-kanban')">Kanban Board</button>
+            <button class="preview-tab" onclick="switchPreview('preview-sprint')">Automated Sprint Reports</button>
+            <button class="preview-tab" onclick="switchPreview('preview-whiteboard')">Whiteboard Tools</button>
+        </div>
+        <div class="preview-display">
+            <div id="preview-db" class="preview-item active">
+                <div class="fake-db">
+                    <div class="fake-sidebar">
+                        <div style="font-weight:800; margin-bottom:12px; color:white;">⚡ WorkGrid</div>
+                        <div style="color:var(--green); font-size:12px; margin-bottom:8px;">⚡ Overview</div>
+                        <div style="font-size:12px; margin-bottom:8px;">📋 Tasks</div>
+                        <div style="font-size:12px; margin-bottom:8px;">👥 Members</div>
+                    </div>
+                    <div class="fake-body">
+                        <h3>Workspace Overview Dashboard</h3>
+                        <div class="fake-stats">
+                            <div class="f-stat"><span>Projects</span><strong>6</strong></div>
+                            <div class="f-stat"><span>Tasks</span><strong>18</strong></div>
+                            <div class="f-stat"><span>Completion</span><strong>84%</strong></div>
+                        </div>
+                        <div class="fake-progress-bar" style="margin-top:20px;">
+                            <span style="font-size:11px; color:var(--muted);">Sprint Progress</span>
+                            <div style="background:rgba(255,255,255,0.05); height:8px; border-radius:4px; margin-top:4px; overflow:hidden;">
+                                <div style="background:var(--green); width:84%; height:100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="preview-kanban" class="preview-item">
+                <div class="fake-board">
+                    <div class="fake-column">
+                        <h5>To Do</h5>
+                        <div class="fake-card">Define branding rules</div>
+                        <div class="fake-card">Refactor JS event selectors</div>
+                    </div>
+                    <div class="fake-column">
+                        <h5>In Progress</h5>
+                        <div class="fake-card" style="border-left: 3px solid var(--purple);">Automated Sprint PDF export</div>
+                    </div>
+                    <div class="fake-column">
+                        <h5>Completed</h5>
+                        <div class="fake-card" style="border-left: 3px solid var(--green);">Whiteboard photo canvas insertion</div>
+                    </div>
+                </div>
+            </div>
+            <div id="preview-sprint" class="preview-item">
+                <div class="fake-calendar" style="text-align:left;">
+                    <div style="font-weight:700; color:var(--green); font-size:16px; margin-bottom:10px;">📊 End-of-Week Sprint Summary</div>
+                    <p style="font-size:12px; color:var(--muted); line-height:1.5;">Velocity: 14 Story Points Completed | Task Completion: 88% | Burn-down rate: Optimal</p>
+                    <div style="height:60px; border-bottom:2px dashed var(--green); margin-top:15px; position:relative; display:flex; align-items:flex-end; gap:20px;">
+                        <span style="font-size:10px; color:var(--green);">Ideal vs Actual Burn-Down Line</span>
+                    </div>
+                </div>
+            </div>
+            <div id="preview-whiteboard" class="preview-item">
+                <div class="fake-wb" style="background:#ffffff; border-radius:14px; padding:15px; height:200px; color:#333; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ddd; padding-bottom:8px;">
+                        <span style="font-size:12px; font-weight:700; color:#1e293b;">🎨 Whiteboard canvas sketch with photo upload & eraser</span>
+                        <span style="width:14px; height:14px; border-radius:50%; background:#10b981; border:2px solid white; box-shadow:0 0 6px #10b981;"></span>
+                    </div>
+                    <div style="text-align:center; font-style:italic; color:#64748b; font-size:12px; margin:30px 0;">[Draw markers, erase rubber paths, select color circle, insert layout photos]</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="saas-footer">
+        <div class="footer-grid">
+            <div>
+                <h4 style="color:white; margin-bottom:12px;">⚡ WorkGrid●</h4>
+                <p style="font-size:12px; line-height:1.6; color:var(--muted);">The all-in-one project management & sprint reporting workspace for high-performing companies.</p>
+            </div>
+            <div>
+                <h5>Quick Links</h5>
+                <a onclick="scrollToSection('hero-sec')">Home</a>
+                <a onclick="scrollToSection('features')">Features</a>
+                <a onclick="scrollToSection('preview')">Preview</a>
+            </div>
+            <div>
+                <h5>Account Navigation</h5>
+                <a onclick="showLogin()">Existing Member Log In</a>
+                <a onclick="showSignup()">Sign Up New Account</a>
+                <a onclick="toggleTheme()">Toggle Theme</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 WorkGrid Workspace. All rights reserved.</p>
+        </div>
+    </footer>
+</section>
+
+<!-- AUTHENTICATION: LOGIN PAGE -->
+<section class="auth-page" id="loginPage">
+    <div class="auth-box">
+        <h2>Log In to WorkGrid</h2>
+        <p>Existing member? Sign in to access your company workspace.</p>
+        <button class="btn back-btn" onclick="goHome()">← Back to Home</button>
+        <div class="error-msg" id="loginError"></div>
+        <div style="position: relative; width: 100%;">
+            <input id="loginEmail" type="email" placeholder="Email address" autocomplete="off">
+            <div id="loginEmailSuggestions" class="email-suggestions-box" style="display: none;"></div>
+        </div>
+        <div style="position: relative; width: 100%;">
+            <input id="loginPassword" type="password" placeholder="Password" style="padding-right: 42px;">
+            <span onclick="togglePasswordVisibility('loginPassword', this)" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none; font-size: 18px;" title="Show/Hide Password">👁️</span>
+        </div>
+        <button class="btn submit-btn clickup-gradient-btn" onclick="loginUser()">Log In</button>
+        <div class="auth-switch">Not a member yet? <span onclick="showSignup()">Sign Up Here</span></div>
+    </div>
+</section>
+
+<!-- AUTHENTICATION: SIGNUP PAGE -->
+<section class="auth-page" id="signupPage">
+    <div class="auth-box">
+        <h2>Create WorkGrid Account</h2>
+        <p>Sign up as Admin to set up a new company, or as Team Member to join.</p>
+        <button class="btn back-btn" onclick="goHome()">← Back to Home</button>
+        <div class="error-msg" id="signupError"></div>
+        <input id="signupName" placeholder="Your Full Name">
+        <input id="signupEmail" type="email" placeholder="Email Address">
+        <div style="position: relative; width: 100%;">
+            <input id="signupPassword" type="password" placeholder="Password (Letters, number & symbol)" style="padding-right: 42px;">
+            <span onclick="togglePasswordVisibility('signupPassword', this)" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none; font-size: 18px;" title="Show/Hide Password">👁️</span>
+        </div>
+        
+        <select id="signupRole" onchange="toggleSignupFields()">
+            <option value="Admin">Admin / Company Owner</option>
+            <option value="Team Member">Team Member</option>
+        </select>
+        
+        <div id="adminHelpText" style="display:none; color:var(--orange); font-size:12px; margin-bottom:12px; font-weight:600; text-align:left;">
+            ⚠️ Enter your Admin's Email ID, Company Name, or Group Invite Code to join their shared workspace.
+        </div>
+        <input id="adminEmailInput" placeholder="Admin Email ID or Group Invite Code" style="display:none;">
+        <input id="companyName" placeholder="Company / Team Name (e.g. Acme Corp)">
+        
+        <!-- Profile Photo Drop Zone -->
+        <div class="drop-zone" id="signupDropZone" style="border: 2px dashed rgba(255,255,255,0.15); padding: 18px; border-radius: 14px; text-align: center; background: rgba(0,0,0,0.2); cursor: pointer; transition: 0.3s ease; margin-bottom: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+            <span id="signupDropZoneText" style="font-size: 13px; color: var(--muted); pointer-events: none;">📁 Drag & drop profile photo or click to upload</span>
+            <input type="file" id="signupPhotoFile" accept="image/*" style="display: none;">
+            <input type="hidden" id="signupPhoto" value="">
+            <div id="signupPhotoPreviewContainer" style="display: none; align-items: center; justify-content: center; gap: 12px;">
+                <img id="signupPhotoPreview" src="" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green);">
+                <button type="button" class="btn small-btn" id="btnRemoveSignupPhoto" style="padding: 6px 12px; font-size: 11px; background: var(--red); margin: 0;">Remove</button>
+            </div>
+        </div>
+        
+        <button class="btn submit-btn clickup-gradient-btn" onclick="signupUser()">Create Account & Open Workspace</button>
+        <div class="auth-switch">Already have an account? <span onclick="showLogin()">Log In</span></div>
+    </div>
+</section>
+
+<!-- MAIN DASHBOARD APPLICATION -->
+<section class="dashboard" id="dashboard">
+    <!-- Mobile Navigation Bar -->
+    <div class="mobile-top-bar">
+        <button onclick="toggleMobileSidebar()" style="background:transparent; border:none; color:white; font-size:22px; cursor:pointer;">☰</button>
+        <div style="font-weight:800; font-size:16px; color:white; display:flex; align-items:center; gap:6px;">⚡ WorkGrid</div>
+        <button onclick="toggleTheme()" class="theme-toggle-btn" style="width:36px; height:36px; font-size:16px;">🌓</button>
+    </div>
+    
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMobileSidebar()"></div>
+    
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span>⚡ WorkGrid</span>
+            <button id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" class="collapse-btn" style="background:transparent; border:none; color:white; font-size:16px; cursor:pointer;">◂</button>
+        </div>
+        
+        <!-- Sidebar Profile Card -->
+        <div class="sidebar-profile" id="sidebarProfile" style="padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); margin-bottom: 15px;">
+            <img id="sidebarAvatar" src="" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green); display: none;">
+            <div id="sidebarInitials" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--green), var(--blue)); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 16px; color: #00111c;"></div>
+            <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;">
+                <div id="sidebarUserName" style="font-size: 13px; font-weight: 700; color: white;">User Name</div>
+                <div id="sidebarUserRole" style="font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 800;">Role</div>
+                <div id="sidebarUserEmail" style="font-size: 10px; color: var(--green); overflow: hidden; text-overflow: ellipsis;">email@id.com</div>
+                <div id="sidebarUserCompany" style="font-size: 9px; color: white; font-weight: 600; overflow: hidden; text-overflow: ellipsis;">Company</div>
+            </div>
+        </div>
+        
+        <div class="sidebar-section-title">Main</div>
+        <a class="active" onclick="openPage('overview',this)" title="Dashboard Overview">⚡ <span class="nav-text">Dashboard</span></a>
+        <a onclick="openPage('projects',this)" title="Projects">📈 <span class="nav-text">Projects</span></a>
+        <a onclick="openPage('tasks',this)" title="Task Management">📋 <span class="nav-text">Task Management</span></a>
+        <a onclick="openPage('my-tasks',this)" title="My Assigned Tasks">👤 <span class="nav-text">My Tasks</span></a>
+        <a onclick="openPage('kanban-board',this)" title="Kanban Board">🎛️ <span class="nav-text">Kanban Board</span></a>
+        
+        <div class="sidebar-section-title">Team & Sprint</div>
+        <a onclick="openPage('members',this)" title="Teams & Members">👥 <span class="nav-text">Team Members</span></a>
+        <a onclick="openPage('sprint-reports',this)" title="Automated Sprint Reports">📊 <span class="nav-text">Sprint Reports</span></a>
+        <a onclick="openPage('chat',this)" title="Team Chat">🗣️ <span class="nav-text">Team Chat</span></a>
+        <a onclick="openPage('calendar',this)" title="Calendar">📅 <span class="nav-text">Calendar</span></a>
+        
+        <div class="sidebar-section-title">Tools & Files</div>
+        <a onclick="openPage('files',this)" title="Project Files">📁 <span class="nav-text">Project Files</span></a>
+        <a onclick="openPage('whiteboard',this)" title="Team Whiteboard">🎨 <span class="nav-text">Whiteboard</span></a>
+        <a onclick="openPage('spreadsheet',this)" title="Spreadsheet">📊 <span class="nav-text">Spreadsheet</span></a>
+        <a onclick="openPage('analytics',this)" title="Analytics">📈 <span class="nav-text">Analytics</span></a>
+        <a onclick="openPage('inbox',this)" title="Private Inbox">✉️ <span class="nav-text">Private Inbox</span></a>
+        
+        <div class="sidebar-section-title">Account</div>
+        <a onclick="openPage('notifications',this)" title="Notifications">🔔 <span class="nav-text">Notifications</span></a>
+        <a onclick="openPage('profile',this)" title="Personal Profile">👤 <span class="nav-text">Profile</span></a>
+        <a onclick="openPage('settings',this)" title="Settings">⚙️ <span class="nav-text">Settings</span></a>
+        <div class="signout" onclick="logoutUser()">Log out</div>
+    </aside>
+
+    <!-- Main Content Frame Container -->
+    <main class="main" id="mainContentArea">
+        
+        <!-- DASHBOARD OVERVIEW PAGE -->
+        <div class="page active-page" id="overview">
+            <div class="overview-profile-card" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; background: rgba(18, 24, 41, 0.6); border: 1px solid var(--line); padding: 25px; border-radius: 22px; backdrop-filter: blur(20px); flex-wrap:wrap; gap:20px;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <img id="overviewAvatar" src="" alt="Profile" style="width: 75px; height: 75px; border-radius: 50%; object-fit: cover; border: 3px solid var(--green); display: none;">
+                    <div id="overviewInitials" style="width: 75px; height: 75px; border-radius: 50%; background: linear-gradient(135deg, var(--green), var(--blue)); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 30px; color: #00111c;"></div>
+                    <div>
+                        <h2 id="overviewWelcomeName" style="font-size: 24px; font-weight: 800; margin-bottom: 4px; color: white;">Welcome Back</h2>
+                        <p id="overviewTodayDate" style="color: var(--muted); margin: 0; font-size: 14px;"></p>
+                        <p style="font-style: italic; font-size:12px; color: var(--green); margin-top: 6px;" id="motivationalQuote">"Focus on being productive instead of busy."</p>
+                    </div>
+                </div>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px; text-align: left; min-width: 220px;">
+                    <span style="font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase;">💼 Active Company</span>
+                    <div id="overviewUserCompany" style="font-size: 16px; font-weight: 800; color: white; margin-top: 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Company Name</div>
+                    <div id="overviewUserEmail" style="font-size: 11px; color: var(--green); font-weight: 600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top: 2px;">user@email.com</div>
+                    <div id="overviewInviteCode" style="font-size: 10px; color: var(--purple); font-weight: 700; margin-top: 4px;">Invite Code: WG-1001</div>
+                </div>
+            </div>
+            
+            <h1 class="title" id="welcomeTitle">Welcome back</h1>
+            <p class="subtitle" id="companySubtitle">Workspace overview</p>
+            
+            <div class="stats">
+                <div class="stat-card" style="position: relative;">
+                    <p>Total Projects</p>
+                    <h2 id="projectCount">0</h2>
+                    <div style="font-size: 10px; color: var(--green); margin-top: 4px; font-weight: 700;">✓ Active: <span id="activeProjectsCount">0</span></div>
+                </div>
+                <div class="stat-card">
+                    <p>Pending Tasks</p>
+                    <h2 id="taskCount">0</h2>
+                    <div style="font-size: 10px; color: var(--pink); margin-top: 4px; font-weight: 700;">⚠ Overdue: <span id="overdueTasksCount">0</span></div>
+                </div>
+                <div class="stat-card">
+                    <p>Upcoming Meetings</p>
+                    <h2 id="eventCount">0</h2>
+                    <div style="font-size: 10px; color: var(--blue); margin-top: 4px; font-weight: 700;">🗣️ Scheduled events</div>
+                </div>
+                <div class="stat-card">
+                    <p>Team Members</p>
+                    <h2 id="memberCount">0</h2>
+                    <div style="font-size: 10px; color: var(--green); margin-top: 4px; font-weight: 700;">● Online: <span id="onlineMembersCount">0</span></div>
+                </div>
+            </div>
+            
+            <h2 style="margin-top:28px; margin-bottom:18px;">⚡ Quick Actions</h2>
+            <div class="jump-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 28px;">
+                <div class="jump-card" onclick="quickOpen('projects')"><h3>📂 Create Project</h3><p>Start new client project</p></div>
+                <div class="jump-card" onclick="quickOpen('tasks')"><h3>📋 Create Task</h3><p>Assign task to team member</p></div>
+                <div class="jump-card" onclick="quickOpen('members')"><h3>👥 Group Invitation</h3><p>Invite member to company</p></div>
+                <div class="jump-card" onclick="quickOpen('sprint-reports')"><h3>📊 Sprint Report</h3><p>Generate end-of-week PDF</p></div>
+                <div class="jump-card" onclick="quickOpen('files')"><h3>📤 Upload File</h3><p>Drag & drop project files</p></div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 2fr 1.2fr; gap: 24px; margin-bottom:30px;">
+                <div>
+                    <h2 style="margin-bottom:18px;">Workspace Progress</h2>
+                    <div id="overviewChartContainer"></div>
+                </div>
+                <div style="background: rgba(18, 24, 41, 0.6); border: 1px solid var(--line); padding: 20px; border-radius: 22px; backdrop-filter: blur(20px);">
+                    <h3 style="margin-bottom:15px; font-size:15px; color:var(--green); font-weight:800;">📅 Upcoming Deadlines & Activity</h3>
+                    <div id="dashboardActivityLog" style="display: flex; flex-direction: column; gap: 10px; max-height: 250px; overflow-y: auto;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROJECTS TRACKING PAGE -->
+        <div class="page" id="projects">
+            <h1 class="title">Project Tracking</h1>
+            <p class="subtitle">Organize client projects, set target timelines, and monitor automated status display.</p>
+            
+            <div class="top-actions" style="flex-wrap:wrap; gap:10px; display:flex; margin-bottom:20px;">
+                <input id="projectName" placeholder="Project name" style="flex:1; min-width:180px;">
+                <input id="projectClient" placeholder="Client / Company" style="width:150px;">
+                <select id="projectPriority" style="width:120px;">
+                    <option>Normal</option>
+                    <option>High</option>
+                    <option>Critical</option>
+                </select>
+                <input id="projectBudget" type="number" placeholder="Budget ($)" style="width:120px;">
+                <input id="projectStartDate" type="date" title="Start Date" min="2024-01-01" max="2030-12-31" onclick="if(this.showPicker)this.showPicker()" style="width:135px;">
+                <input id="projectEndDate" type="date" title="End Date" min="2024-01-01" max="2030-12-31" onclick="if(this.showPicker)this.showPicker()" style="width:135px;">
+                <input id="projectProgress" type="number" placeholder="Progress %" style="width:110px;">
+                <button class="btn small-btn clickup-gradient-btn" onclick="addProject()">Add Project</button>
+            </div>
+            
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; gap:10px;">
+                    <input id="searchProjectsInput" placeholder="🔍 Search projects..." oninput="filterAndRenderProjects()" style="width:200px; margin:0;">
+                    <select id="filterProjectsStatus" onchange="filterAndRenderProjects()" style="width:130px; margin:0;">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="archived">Archived</option>
+                        <option value="favorite">Favorites</option>
+                    </select>
+                </div>
+                <select id="sortProjectsOrder" onchange="filterAndRenderProjects()" style="width:130px; margin:0;">
+                    <option value="name">Sort by Name</option>
+                    <option value="progress">Sort by Progress</option>
+                    <option value="budget">Sort by Budget</option>
+                </select>
+            </div>
+            
+            <div class="two-grid" id="projectList"></div>
+        </div>
+        
+        <!-- TASKS MANAGEMENT PAGE -->
+        <div class="page" id="tasks">
+            <h1 class="title">Task Management</h1>
+            <p class="subtitle">Create and assign tasks to team members with deadline dates, status and Kanban drag-and-drop.</p>
+            
+            <div class="top-actions" style="flex-wrap:wrap; gap:10px; display:flex;">
+                <input id="taskTitle" placeholder="Task title" style="flex:1; min-width:180px;">
+                <select id="taskMember" title="Assign to Team Member"></select>
+                <select id="taskPriority"><option>Normal</option><option>High</option><option>Urgent</option></select>
+                <input id="taskDeadline" type="date" title="Deadline Date" min="2024-01-01" max="2030-12-31" onclick="if(this.showPicker)this.showPicker()">
+                <select id="taskProjectSelect" title="Select Project"><option value="General">General Project</option></select>
+                <button class="btn small-btn clickup-gradient-btn" onclick="addTask()">Add & Assign Task</button>
+            </div>
+            
+            <div class="task-filters" style="margin-bottom:20px; display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                <div style="display:flex; gap:10px;">
+                    <button class="btn small-btn active" id="btnAllTasks" onclick="filterTasks('all')">All Tasks</button>
+                    <button class="btn small-btn" id="btnMyTasks" onclick="filterTasks('my')">My Assigned Tasks</button>
+                </div>
+                <button class="btn small-btn" onclick="triggerAITaskSuggestions()" style="background:var(--purple); color:white;">✨ AI Task Suggestions</button>
+            </div>
+            
+            <div class="kanban-board">
+                <div class="kanban-column" id="colTodo" ondrop="dropTask(event, 'Pending')" ondragover="allowDrop(event)">
+                    <div class="column-header"><span class="column-dot todo-dot"></span>To Do <span class="column-count" id="todoCount">0</span></div>
+                    <div class="kanban-cards" id="todoCards"></div>
+                </div>
+                <div class="kanban-column" id="colProgress" ondrop="dropTask(event, 'In Progress')" ondragover="allowDrop(event)">
+                    <div class="column-header"><span class="column-dot progress-dot"></span>In Progress <span class="column-count" id="progressCount">0</span></div>
+                    <div class="kanban-cards" id="progressCards"></div>
+                </div>
+                <div class="kanban-column" id="colDone" ondrop="dropTask(event, 'Completed')" ondragover="allowDrop(event)">
+                    <div class="column-header"><span class="column-dot done-dot"></span>Completed <span class="column-count" id="doneCount">0</span></div>
+                    <div class="kanban-cards" id="doneCards"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MY TASKS PAGE -->
+        <div class="page" id="my-tasks">
+            <h1 class="title">👤 My Assigned Tasks</h1>
+            <p class="subtitle" id="myTasksSubHeader">Focused view of tasks assigned directly to your user profile by Admin or Manager.</p>
+            <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); border-radius: 22px; padding: 25px; backdrop-filter: blur(20px);">
+                <div class="sheet-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task Name</th>
+                                <th>Company & Code</th>
+                                <th>Project</th>
+                                <th>Priority</th>
+                                <th>Deadline</th>
+                                <th>Assigned By</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myTasksBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- KANBAN BOARD PAGE -->
+        <div class="page" id="kanban-board">
+            <h1 class="title">🎛️ Full Enterprise Kanban Board</h1>
+            <p class="subtitle">5-Column workflow pipeline: To Do, In Progress, Review, Testing, and Completed.</p>
+            <div class="kanban-board">
+                <div class="kanban-column" id="colBoardTodo" ondrop="dropBoardTask(event, 'Pending')" ondragover="allowDrop(event)">
+                    <div class="column-header"><span class="column-dot todo-dot"></span>To Do <span class="column-count" id="boardTodoCount">0</span></div>
+                    <div class="kanban-cards" id="boardTodoCards" style="min-height: 250px;"></div>
+                </div>
+                <div class="kanban-column" id="colBoardProgress" ondrop="dropBoardTask(event, 'In Progress')" ondragover="allowDrop(event)">
+                    <div class="column-header"><span class="column-dot progress-dot"></span>In Progress <span class="column-count" id="boardProgressCount">0</span></div>
+                    <div class="kanban-cards" id="boardProgressCards" style="min-height: 250px;"></div>
+                </div>
+                <div class="kanban-column" id="colBoardReview" ondrop="dropBoardTask(event, 'Review')" ondragover="allowDrop(event)">
+                    <div class="column-header"><span class="column-dot review-dot" style="background:#a78bfa;"></span>Review <span class="column-count" id="boardReviewCount">0</span></div>
+                    <div class="kanban-cards" id="boardReviewCards" style="min-height: 250px;"></div>
+                </div>
+                <div class="kanban-column" id="colBoardTesting" ondrop="dropBoardTask(event, 'Testing')" ondragover="allowDrop(event)">
+                    <div class="column-header"><span class="column-dot testing-dot" style="background:#f472b6;"></span>Testing <span class="column-count" id="boardTestingCount">0</span></div>
+                    <div class="kanban-cards" id="boardTestingCards" style="min-height: 250px;"></div>
+                </div>
+                <div class="kanban-column" id="colBoardDone" ondrop="dropBoardTask(event, 'Completed')" ondragover="allowDrop(event)">
+                    <div class="column-header"><span class="column-dot done-dot"></span>Completed <span class="column-count" id="boardDoneCount">0</span></div>
+                    <div class="kanban-cards" id="boardDoneCards" style="min-height: 250px;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TEAMS PAGE & GROUP INVITATION -->
+        <div class="page" id="members">
+            <h1 class="title">Team Members & Group Invitation</h1>
+            <p class="subtitle">Manage team profiles and invite users to join your company workspace.</p>
+
+            <!-- Workspace Team Summary Banner -->
+            <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); border-radius: 18px; padding: 18px 24px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; backdrop-filter: blur(20px);">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 28px;">👥</span>
+                    <div>
+                        <h3 style="color: white; margin: 0; font-size: 16px;">Workspace Team Roster</h3>
+                        <p style="font-size: 12px; color: var(--muted); margin: 2px 0 0 0;">All team members linked to <strong id="companyNameMembersBadge" style="color: var(--green);">WorkGrid</strong> workspace</p>
+                    </div>
+                </div>
+                <div style="background: rgba(16,185,129,0.15); border: 1px solid var(--green); padding: 8px 18px; border-radius: 12px; font-weight: 800; font-size: 15px; color: var(--green);" id="totalMembersCountBadge">
+                    0 Members
+                </div>
+            </div>
+            
+            <!-- Group Invitation Banner -->
+            <div style="background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(16,185,129,0.15)); border: 1px solid var(--purple); border-radius: 18px; padding: 20px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <h3 style="color: white; margin-bottom: 4px; font-size: 16px;">🎟️ Group Invitation Code</h3>
+                    <p style="font-size: 12px; color: var(--muted); margin: 0;">Share this code with teammates so they can sign up and join this company workspace instantly.</p>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <div id="companyInviteCodeDisplay" style="background: rgba(0,0,0,0.3); border: 1px solid var(--purple); padding: 8px 16px; border-radius: 10px; font-family: monospace; font-weight: 800; font-size: 16px; color: var(--green);">WG-1001</div>
+                    <button class="btn small-btn clickup-gradient-btn" onclick="copyInviteCode()">📋 Copy Invite Code</button>
+                </div>
+            </div>
+            
+            <div class="top-actions" style="flex-wrap:wrap; gap:10px; display:flex;">
+                <input id="memberName" placeholder="Member name" style="flex:1;">
+                <select id="memberWork" style="width:170px;" title="Position / Working Role">
+                    <option value="Frontend Developer">Frontend Developer</option>
+                    <option value="Backend Engineer">Backend Engineer</option>
+                    <option value="Full Stack Developer" selected>Full Stack Developer</option>
+                    <option value="UI/UX Designer">UI/UX Designer</option>
+                    <option value="DevOps Engineer">DevOps Engineer</option>
+                    <option value="QA Engineer">QA Engineer</option>
+                    <option value="Product Manager">Product Manager</option>
+                    <option value="Project Manager">Project Manager</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Marketing Specialist">Marketing Specialist</option>
+                    <option value="HR & Operations">HR & Operations</option>
+                    <option value="Executive Director">Executive Director</option>
+                </select>
+                <input id="memberEmail" placeholder="Email ID" style="width:180px;">
+                <select id="memberRole" style="width:130px;">
+                    <option value="Admin">Admin</option>
+                    <option value="Manager">Manager</option>
+                    <option value="Member" selected>Member</option>
+                </select>
+                
+                <div class="drop-zone" id="memberDropZone" style="display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(255,255,255,0.2); padding: 0 10px; border-radius: 14px; background: rgba(0,0,0,0.15); height: 48px; cursor: pointer; transition: 0.3s; margin-bottom: 0;">
+                    <span id="memberDropZoneText" style="font-size: 12px; color: var(--muted); text-align: center; pointer-events: none;">📁 Drop photo or click</span>
+                    <input type="file" id="memberPhotoFile" accept="image/*" style="display: none;">
+                    <input type="hidden" id="memberPhoto" value="">
+                </div>
+                <button class="btn small-btn clickup-gradient-btn" onclick="addMember()">Add Member</button>
+            </div>
+            <div class="two-grid" id="memberList"></div>
+        </div>
+        
+        <!-- AUTOMATED SPRINT REPORTS PAGE -->
+        <div class="page" id="sprint-reports">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <h1 class="title">📊 Automated Sprint Reports</h1>
+                    <p class="subtitle">End-of-week summaries covering Velocity, Burn-down rate, and task completion percentage.</p>
+                </div>
+                <button class="btn small-btn clickup-gradient-btn" onclick="exportSprintReportPDF()">📄 Generate & Download Sprint PDF</button>
+            </div>
+            
+            <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 25px;">
+                <div class="stat-card">
+                    <p>Sprint Velocity</p>
+                    <h2 id="sprintVelocityVal">0 pts</h2>
+                    <div style="font-size: 10px; color: var(--green); margin-top: 4px; font-weight: 700;">⚡ Tasks Delivered This Sprint</div>
+                </div>
+                <div class="stat-card">
+                    <p>Burn-down Rate</p>
+                    <h2 id="sprintBurndownVal">Optimal</h2>
+                    <div style="font-size: 10px; color: var(--blue); margin-top: 4px; font-weight: 700;">📉 Remaining Workload Flow</div>
+                </div>
+                <div class="stat-card">
+                    <p>Task Completion %</p>
+                    <h2 id="sprintCompletionPct">0%</h2>
+                    <div style="font-size: 10px; color: var(--green); margin-top: 4px; font-weight: 700;">✓ Sprint Deliverables Met</div>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 25px;">
+                <!-- Burn down SVG Chart -->
+                <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); padding: 24px; border-radius: 22px; backdrop-filter: blur(20px);">
+                    <h3 style="color: white; font-size: 16px; margin-bottom: 15px;">📉 Ideal vs Actual Sprint Burn-Down Chart</h3>
+                    <div id="sprintBurndownChartContainer" style="width: 100%; height: 240px;"></div>
+                </div>
+                
+                <!-- AI Summarization -->
+                <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); padding: 24px; border-radius: 22px; backdrop-filter: blur(20px); display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 style="color: var(--purple); font-size: 16px; margin-bottom: 12px;">🤖 AI Executive Sprint Summary</h3>
+                        <p id="aiSprintSummaryText" style="font-size: 13px; line-height: 1.7; color: var(--muted); margin: 0;"></p>
+                    </div>
+                    <button class="btn small-btn" onclick="regenerateAISprintSummary()" style="margin-top: 15px; background: rgba(255,255,255,0.06); color: white; width: 100%;">🔄 Refresh AI Summary</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT FILES PAGE -->
+        <div class="page" id="files">
+            <h1 class="title">📁 Project Files Directory</h1>
+            <p class="subtitle">Upload project assets, drag & drop files, and attach documents to company projects.</p>
+            
+            <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); border-radius: 22px; padding: 25px; backdrop-filter: blur(20px);">
+                <!-- Drag and Drop Upload Box -->
+                <div class="drop-zone" id="projectFilesDropZone" style="border: 2px dashed var(--purple); padding: 30px; border-radius: 16px; text-align: center; background: rgba(0,0,0,0.2); cursor: pointer; transition: 0.3s ease; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;">
+                    <span style="font-size: 28px;">📤</span>
+                    <span id="filesDropZoneText" style="font-size: 14px; color: white; font-weight: 700;">Drag & drop project files here or click to browse</span>
+                    <span style="font-size: 11px; color: var(--muted);">Supports documents, images, zip files, and code files</span>
+                    <input type="file" id="fileUploadInput" style="display:none;" onchange="uploadWorkspaceFile()">
+                </div>
+                
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 25px;" id="folderExplorer"></div>
+                
+                <div class="sheet-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>File Name</th>
+                                <th>Folder</th>
+                                <th>Uploaded By</th>
+                                <th>Size</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="filesListBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- WHITEBOARD PAGE -->
+        <div class="page" id="whiteboard">
+            <h1 class="title">Team Whiteboard</h1>
+            <p class="subtitle">Sketch ideas, draw shapes, erase with rubber, pick colors with visual circle, and add photos onto canvas.</p>
+            
+            <div class="whiteboard-container">
+                <div class="whiteboard-toolbar">
+                    <div class="tool-group" style="display: flex; align-items: center; gap: 8px;">
+                        <span class="tool-group-label">Color</span>
+                        <input type="color" id="drawColor" value="#10b981" title="Marker Color" style="width: 36px; height: 36px; padding: 0; border: none; background: transparent; cursor: pointer;">
+                        <!-- Color circle indicator requested by user -->
+                        <span id="colorIndicator" style="width: 22px; height: 22px; border-radius: 50%; background: #10b981; border: 2px solid white; box-shadow: 0 0 8px #10b981; display: inline-block;"></span>
+                    </div>
+                    <div class="tool-group">
+                        <span class="tool-group-label">Thickness</span>
+                        <select id="markerSize" title="Brush Thickness">
+                            <option value="2">Thin</option>
+                            <option value="5" selected>Normal</option>
+                            <option value="10">Bold</option>
+                            <option value="18">Thick</option>
+                        </select>
+                    </div>
+                    <div class="tool-group">
+                        <span class="tool-group-label">Tools</span>
+                        <button class="btn tool-btn active" id="penTool" onclick="setTool('pen')" title="Freehand Marker">✏️ Marker</button>
+                        <button class="btn tool-btn" id="eraserTool" onclick="setTool('eraser')" title="Eraser / Rubber">🧽 Rubber</button>
+                    </div>
+                    <div class="tool-group">
+                        <span class="tool-group-label">Shapes</span>
+                        <button class="btn tool-btn" id="rectTool" onclick="setTool('rect')" title="Draw Rectangle">⏹️ Rect</button>
+                        <button class="btn tool-btn" id="circleTool" onclick="setTool('circle')" title="Draw Circle">⚪ Circle</button>
+                        <button class="btn tool-btn" id="lineTool" onclick="setTool('line')" title="Draw Line">➖ Line</button>
+                    </div>
+                    <div class="tool-group">
+                        <span class="tool-group-label">Photos & Actions</span>
+                        <input type="file" id="boardImageFile" accept="image/*" style="display:none;" onchange="addUploadedImageToBoard()">
+                        <button class="btn small-btn" onclick="document.getElementById('boardImageFile').click()" title="Add Photo to Canvas">🖼️ Add Photo</button>
+                        <button class="btn small-btn" onclick="exportBoardAsImage()" title="Save Whiteboard to Computer">💾 Export Image</button>
+                        <button class="btn small-btn danger" onclick="clearBoard()" title="Clear Canvas">🗑️ Clear</button>
+                    </div>
+                </div>
+                
+                <div class="canvas-wrap">
+                    <canvas id="boardCanvas" width="1200" height="600"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEAM CHAT PAGE -->
+        <div class="page" id="chat">
+            <h1 class="title">🗣️ Team Chat</h1>
+            <p class="subtitle">Broadcast real-time messages to all members of your company workspace.</p>
+            <div class="chat-container" style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); border-radius: 22px; padding: 25px; backdrop-filter: blur(20px);">
+                <div id="teamChatMessages" style="height: 380px; overflow-y: auto; background: rgba(0,0,0,0.25); border: 1px solid var(--line); border-radius: 16px; padding: 15px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px;"></div>
+                <div style="display: flex; gap: 10px;">
+                    <input id="teamChatInput" placeholder="Type a message to team members..." onkeydown="checkTeamChatEnter(event)" style="margin: 0; flex: 1;">
+                    <button class="btn small-btn clickup-gradient-btn" onclick="sendTeamChatMessage()">Send Message</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CALENDAR PAGE -->
+        <div class="page" id="calendar">
+            <div class="calendar-head" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <h1 class="title">📅 Calendar Planning</h1>
+                    <p class="subtitle" id="monthName" style="font-weight: 800; color: var(--green); font-size: 18px; margin: 0;">Month</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn small-btn" onclick="changeMonth(-1)">‹ Previous Month</button>
+                    <button class="btn small-btn" onclick="changeMonth(1)">Next Month ›</button>
+                </div>
+            </div>
+            
+            <div class="top-actions" style="margin-bottom: 20px;">
+                <input id="calDay" type="number" placeholder="Day number (1-31)">
+                <input id="calEvent" placeholder="Event / Meeting Title">
+                <select id="calType">
+                    <option value="Meeting">Meeting</option>
+                    <option value="Event">Event</option>
+                    <option value="Deadline">Deadline</option>
+                    <option value="Review">Review</option>
+                </select>
+                <select id="calMember" title="Assign to Member"><option>All Team Members</option></select>
+                <button class="btn small-btn clickup-gradient-btn" onclick="addCalendarEvent()">Add Event</button>
+            </div>
+            
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <!-- SPREADSHEET PAGE -->
+        <div class="page" id="spreadsheet">
+            <h1 class="title">Spreadsheet & Grammar Assistant</h1>
+            <p class="subtitle">Store tabular data, export CSV, and check spelling & grammar errors automatically.</p>
+            <div class="whiteboard-tools">
+                <button class="btn small-btn" onclick="addSheetRow()">Add Row</button>
+                <button class="btn small-btn" onclick="saveSheet()">Save Sheet</button>
+                <button class="btn small-btn" onclick="exportToExcel()">Export CSV</button>
+                <input type="file" id="sheetImportFile" accept=".csv,.txt" style="display:none;" onchange="importCSV()">
+                <button class="btn small-btn" onclick="document.getElementById('sheetImportFile').click()">Import CSV</button>
+                <button class="btn small-btn" onclick="checkSpreadsheetGrammar()" style="background: var(--orange); color: white;">🔍 Find Grammar Mistakes</button>
+            </div>
+            <div class="sheet-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Task</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sheetBody"></tbody>
+                </table>
+            </div>
+            <div id="grammarSuggestionPanel" style="display: none; margin-top: 20px; background: rgba(18,24,41,0.8); border: 1px solid var(--orange); padding: 20px; border-radius: 18px; backdrop-filter: blur(20px);">
+                <h3 style="color: var(--orange); font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">📝 Spelling & Grammar Suggestions</h3>
+                <div id="grammarIssuesList" style="display: flex; flex-direction: column; gap: 8px; max-height: 150px; overflow-y: auto;"></div>
+            </div>
+        </div>
+
+        <!-- ANALYTICS PAGE -->
+        <div class="page" id="analytics">
+            <h1 class="title">📈 Interactive Analytics</h1>
+            <p class="subtitle">System productivity insights, workload balancing, and deadline success tracking.</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
+                <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); padding: 24px; border-radius: 22px; backdrop-filter: blur(20px);">
+                    <h3 style="font-size:14px; color:var(--green); font-weight:700; margin-bottom:15px;">📊 Workspace Deadline Success Rate</h3>
+                    <div id="analyticsDeadlineChart" style="height: 180px; display: flex; align-items: flex-end; justify-content: space-around;"></div>
+                </div>
+                <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); padding: 24px; border-radius: 22px; backdrop-filter: blur(20px);">
+                    <h3 style="font-size:14px; color:var(--purple); font-weight:700; margin-bottom:15px;">⚡ Team Workload Balance</h3>
+                    <div id="analyticsWorkloadChart" style="height: 180px; display: flex; align-items: flex-end; justify-content: space-around;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRIVATE INBOX PAGE -->
+        <div class="page" id="inbox">
+            <h1 class="title">Private Inbox</h1>
+            <p class="subtitle">Direct messaging between team members in your workspace.</p>
+            <div class="top-actions">
+                <input id="msgTo" placeholder="Send to member email">
+                <input id="msgText" placeholder="Message content">
+                <button class="btn small-btn clickup-gradient-btn" onclick="sendInboxMessage(false)">Send Inbox</button>
+            </div>
+            <div class="inbox-tabs">
+                <button class="btn small-btn active" id="inboxTabReceived" onclick="showInboxTab('received')">Received</button>
+                <button class="btn small-btn" id="inboxTabSent" onclick="showInboxTab('sent')">Sent</button>
+            </div>
+            <div id="inboxList"></div>
+        </div>
+
+        <!-- NOTIFICATIONS PAGE -->
+        <div class="page" id="notifications">
+            <h1 class="title">🔔 Workspace Notification Center</h1>
+            <p class="subtitle">Review instant alerts, task updates, and deadline reminders.</p>
+            <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); border-radius: 22px; padding: 25px; backdrop-filter: blur(20px);">
+                <div style="display:flex; justify-content:space-between; margin-bottom: 20px; align-items:center;">
+                    <h3 style="font-size:15px; color:white; margin:0;">Recent Activity Log</h3>
+                    <button class="btn small-btn" onclick="clearWorkspaceNotifications()">Clear All</button>
+                </div>
+                <div id="notificationsLogContainer" style="display:flex; flex-direction:column; gap:12px; max-height: 400px; overflow-y:auto;"></div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div class="page" id="profile">
+            <h1 class="title">👤 Personal Profile</h1>
+            <p class="subtitle">Update your profile photo, contact details, personal biography, and security settings.</p>
+            
+            <div class="profile-grid-layout" style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); padding: 25px; border-radius: 22px; backdrop-filter: blur(20px);">
+                <div style="text-align:center;">
+                    <!-- Dropzone photo preview -->
+                    <div class="drop-zone" id="profilePhotoZone" style="width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 15px auto; display:flex; align-items:center; justify-content:center; cursor:pointer; background:rgba(0,0,0,0.3); overflow:hidden; border: 2px dashed rgba(255,255,255,0.2);">
+                        <span id="profileZoneText" style="font-size:11px; color:var(--muted); text-align:center; padding:10px;">Drag photo or click to upload</span>
+                        <input type="file" id="profilePhotoFile" accept="image/*" style="display:none;" onchange="uploadProfilePhotoDirect()">
+                        <img id="profilePhotoPreviewImage" style="display:none; width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <h4 id="profileCardName" style="color:white; margin-bottom:4px;">User</h4>
+                    <p id="profileCardRole" style="font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:800;"></p>
+                </div>
+                <div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px;">
+                        <div>
+                            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:6px; font-weight:700;">Email Address</label>
+                            <input id="profileEmail" readonly class="dark-profile-input" style="opacity:0.8;">
+                        </div>
+                        <div>
+                            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:6px; font-weight:700;">Phone Number</label>
+                            <input id="profilePhone" placeholder="+1 234 567 890" class="dark-profile-input">
+                        </div>
+                        <div>
+                            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:6px; font-weight:700;">Department</label>
+                            <input id="profileDept" placeholder="Engineering / Design" class="dark-profile-input">
+                        </div>
+                        <div>
+                            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:6px; font-weight:700;">Skills</label>
+                            <input id="profileSkills" placeholder="JavaScript, Design, Management" class="dark-profile-input">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:6px; font-weight:700;">Personal Biography</label>
+                        <textarea id="profileBio" placeholder="Tell us about yourself..." class="dark-profile-input" style="height:90px;"></textarea>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.25); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:20px;">
+                        <div>
+                            <h5 style="color:white; margin-bottom:2px; font-size:13px;">🛡️ Two-Factor Authentication (2FA)</h5>
+                            <p style="font-size:10px; color:var(--muted); margin:0;">Add extra security verification on account login</p>
+                        </div>
+                        <input type="checkbox" id="profile2FACheck" onchange="toggleProfile2FA()" style="width:20px; height:20px; cursor:pointer;">
+                    </div>
+                    <button class="btn small-btn clickup-gradient-btn" onclick="saveUserProfileDetails()">Save Profile Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS PAGE -->
+        <div class="page" id="settings">
+            <h1 class="title">⚙️ Settings</h1>
+            <p class="subtitle">Manage system preferences, color theme, and notification settings.</p>
+            <div style="background: rgba(18,24,41,0.6); border: 1px solid var(--line); padding: 25px; border-radius: 22px; backdrop-filter: blur(20px); max-width: 650px;">
+                <h3 style="font-size:15px; color:white; margin-bottom:20px;">Platform Options</h3>
+                <div style="display:flex; flex-direction:column; gap:20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:15px;">
+                        <div>
+                            <h4 style="font-size:14px; font-weight:700; color:white; margin-bottom:4px;">Workspace Color Theme</h4>
+                            <p style="font-size:11px; color:var(--muted); margin:0;">Toggle Dark / Light Mode (Light mode features dark readable font)</p>
+                        </div>
+                        <button class="theme-toggle-btn" onclick="toggleTheme()">🌓</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:15px;">
+                        <div>
+                            <h4 style="font-size:14px; font-weight:700; color:white; margin-bottom:4px;">Notification Alerts</h4>
+                            <p style="font-size:11px; color:var(--muted); margin:0;">Enable popup notifications for assigned tasks and messages</p>
+                        </div>
+                        <input type="checkbox" id="settingsNotifCheck" checked onchange="saveNotificationPreferences()" style="width:20px; height:20px; cursor:pointer;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT DETAIL MODAL OVERLAY -->
+        <div id="projectDetailModal" class="smtp-loader-overlay" style="display:none;">
+            <div class="smtp-loader-box" style="width:650px; text-align:left; max-height:85vh; overflow-y:auto;">
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:15px; margin-bottom:15px;">
+                    <h3 id="modalProjectName" style="color:white; margin:0;">Project Details</h3>
+                    <button onclick="closeProjectDetailModal()" class="btn tool-btn" style="background:rgba(255,255,255,0.05); color:white; border:none; padding:5px 10px; border-radius:6px; cursor:pointer;">×</button>
+                </div>
+                <div class="modal-grid-layout">
+                    <div>
+                        <h4 style="font-size:12px; color:var(--muted); margin-bottom:6px;">Description</h4>
+                        <textarea id="modalProjectDesc" placeholder="No description added. Click to write..." style="height:80px; width:100%; margin-bottom:15px;"></textarea>
+                        
+                        <h4 style="font-size:12px; color:var(--muted); margin-bottom:6px;">Tags</h4>
+                        <input id="modalProjectTags" placeholder="e.g. Design, Frontend, Priority" style="width:100%; margin-bottom:15px;">
+                        
+                        <h4 style="font-size:12px; color:var(--muted); margin-bottom:6px;">🗣️ Project Discussion</h4>
+                        <div id="modalProjectComments" style="height:120px; overflow-y:auto; background:rgba(0,0,0,0.15); border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:10px; font-size:11px; display:flex; flex-direction:column; gap:8px;"></div>
+                        <div style="display:flex; gap:8px;">
+                            <input id="modalProjectCommentInput" placeholder="Add a comment to project..." style="margin:0; flex:1;">
+                            <button class="btn small-btn" onclick="addProjectComment()" style="padding:10px 14px; font-size:11px;">Comment</button>
+                        </div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.02); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:12px;">
+                        <div>
+                            <span style="font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase;">Owner</span>
+                            <div id="modalProjectOwner" style="font-size:12px; color:white; font-weight:700; margin-top:2px;"></div>
+                        </div>
+                        <div>
+                            <span style="font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase;">Budget Target</span>
+                            <div id="modalProjectBudgetDisplay" style="font-size:12px; color:var(--green); font-weight:700; margin-top:2px;"></div>
+                        </div>
+                        <div>
+                            <span style="font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase;">Timeline</span>
+                            <div id="modalProjectTimeline" style="font-size:11px; color:white; margin-top:2px;"></div>
+                        </div>
+                        <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+                            <button class="btn small-btn" onclick="triggerAIProjectSummary()" style="width:100%; font-size:11px; padding:8px 0; background:var(--purple); color:white;">✨ AI Summary</button>
+                            <button class="btn small-btn danger" onclick="deleteProject()" style="width:100%; font-size:11px; padding:8px 0;">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TASK DETAIL MODAL OVERLAY -->
+        <div id="taskDetailModal" class="smtp-loader-overlay" style="display:none;">
+            <div class="smtp-loader-box" style="width:650px; text-align:left; max-height:85vh; overflow-y:auto;">
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:15px; margin-bottom:15px;">
+                    <h3 id="modalTaskTitle" style="color:white; margin:0;">Task Details</h3>
+                    <button onclick="closeTaskDetailModal()" class="btn tool-btn" style="background:rgba(255,255,255,0.05); color:white; border:none; padding:5px 10px; border-radius:6px; cursor:pointer;">×</button>
+                </div>
+                <div class="modal-grid-layout">
+                    <div>
+                        <h4 style="font-size:12px; color:var(--muted); margin-bottom:6px;">Description</h4>
+                        <textarea id="modalTaskDesc" placeholder="Add details..." style="height:70px; width:100%; margin-bottom:12px;"></textarea>
+                        
+                        <h4 style="font-size:12px; color:var(--muted); margin-bottom:6px;">📋 Checklist subtasks</h4>
+                        <div id="modalTaskChecklist" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;"></div>
+                        <div style="display:flex; gap:6px; margin-bottom:15px;">
+                            <input id="modalTaskCheckInput" placeholder="Add checklist item..." style="margin:0; flex:1;">
+                            <button class="btn small-btn" onclick="addTaskChecklistItem()" style="padding:10px 14px; font-size:11px;">Add</button>
+                        </div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.02); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:12px;">
+                        <div>
+                            <span style="font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase;">Assigned User</span>
+                            <div id="modalTaskAssignee" style="font-size:12px; color:white; font-weight:700; margin-top:2px;"></div>
+                        </div>
+                        <div>
+                            <span style="font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase;">Status</span>
+                            <select id="modalTaskStatusSelect" onchange="updateTaskStatusFromModal()" style="width:100%; margin-top:4px; padding:6px; font-size:11px;"></select>
+                        </div>
+                        <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+                            <button class="btn small-btn" onclick="saveTaskModalChanges()" style="width:100%; font-size:11px; padding:8px 0; background:var(--green); color:#00111c;">💾 Save Changes</button>
+                            <button class="btn small-btn danger" onclick="deleteTask()" style="width:100%; font-size:11px; padding:8px 0;">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- AI CHATBOT WIDGET -->
+<div class="ai-chatbot" id="aiChatbot">
+    <div class="chat-title">🤖 Chat AI Assistant <div class="chat-actions"><button onclick="minimizeChat()">−</button><button onclick="closeChat()">×</button></div></div>
+    <div class="chat-body" id="chatBody">
+        <div class="chat-msg">Hi! I am your WorkGrid AI Assistant. Ask me about tasks, sprint velocity, whiteboard, projects, team members, or company invitation codes!</div>
+    </div>
+    <div class="chat-input">
+        <input id="chatInput" placeholder="Ask Chat AI..." onkeydown="checkChatEnter(event)">
+        <button onclick="sendChat()">Send</button>
+    </div>
+</div>
+<button class="chat-open-btn" id="chatOpenBtn" onclick="openChat()">Open Chat</button>
+
+<script src="app.js"></script>
+</body>
+</html>
